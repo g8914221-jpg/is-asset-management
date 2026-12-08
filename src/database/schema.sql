@@ -1,0 +1,26 @@
+-- src/database/schema.sql
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS garages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    box_number VARCHAR(20) NOT NULL UNIQUE,
+    address VARCHAR(150) NOT NULL,
+    capacity INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS drivers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name VARCHAR(120) NOT NULL,
+    license_number VARCHAR(30) NOT NULL UNIQUE,
+    category VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS vehicles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plate_number VARCHAR(20) NOT NULL UNIQUE,
+    model VARCHAR(100) NOT NULL,
+    garage_id INTEGER NOT NULL REFERENCES garages(id) ON DELETE RESTRICT,
+    driver_id INTEGER NOT NULL REFERENCES drivers(id) ON DELETE RESTRICT,
+    mileage INTEGER NOT NULL DEFAULT 0,
+    status VARCHAR(30) NOT NULL DEFAULT 'На линии'
+);
